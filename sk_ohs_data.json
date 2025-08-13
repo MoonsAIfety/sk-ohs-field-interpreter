@@ -1,0 +1,226 @@
+[
+  {
+    "id": "fall-plan",
+    "topic": "Fall Protection Plan",
+    "categoryTags": [
+      "fall",
+      "work at heights",
+      "construction"
+    ],
+    "synonyms": [
+      "fall plan",
+      "tie-off plan",
+      "working at heights plan"
+    ],
+    "jargon": [
+      "tie off",
+      "harness",
+      "lanyard",
+      "SRL",
+      "anchor",
+      "hole cover",
+      "guardrail",
+      "toeboard",
+      "roof edge"
+    ],
+    "plain": "Have a written plan before work if anyone can fall 3.0 m or more, or could be hurt falling from any height. The plan explains how you prevent the fall, what system is used, anchors, rescue, and who checks gear.",
+    "minimum": [
+      "Trigger: \u2265 3.0 m OR any height with injury potential.",
+      "Choose method: guardrails, travel/restraint, fall-arrest, safety nets, or other per hierarchy.",
+      "Plan contents: hazards, chosen controls, anchor specs, equipment list, inspection, worker training, emergency & rescue (who/what/how).",
+      "Install barriers at permanent edges: >1.2 m and <3 m requires guardrails; \u22653 m requires a fall-protection system/plan.",
+      "Document training & equipment inspections; supervisor enforces use."
+    ],
+    "above": [
+      "Add photos/diagrams of anchors and connection path.",
+      "Site-specific rescue drill with timed practice; record times and lessons learned.",
+      "QR code on plan linking to user manuals & quick checks."
+    ],
+    "legalRefs": [
+      {
+        "source": "SEA",
+        "section": "s. 3-13 (Prime contractor)",
+        "note": "prime contractor duty to coordinate"
+      },
+      {
+        "source": "OHS Regs 2020",
+        "section": "Part 9 \u2014 Fall Protection, esp. s. 9-3(2) (plan), 9-10 (handrails), 9-11 (guardrails), 9-12 (toeboards), 9-13 (openings)",
+        "note": "plan & edge protection thresholds"
+      }
+    ],
+    "docs": [
+      {
+        "name": "Fall Protection Plan (fillable)",
+        "url": "link://templates/fall_protection_plan.pdf"
+      },
+      {
+        "name": "Daily Harness/Lanyard Inspection",
+        "url": "link://forms/fp_daily_check.pdf"
+      }
+    ]
+  },
+  {
+    "id": "confined-plan",
+    "topic": "Confined Space Entry Plan & Permit",
+    "categoryTags": [
+      "confined",
+      "permit",
+      "air testing",
+      "construction"
+    ],
+    "synonyms": [
+      "confined space program",
+      "entry permit",
+      "CSE plan",
+      "hole watch"
+    ],
+    "jargon": [
+      "spotter",
+      "attendant",
+      "sniffer",
+      "bump test",
+      "lockout",
+      "atmosphere test",
+      "IDLH",
+      "tripod",
+      "retrieval"
+    ],
+    "plain": "Before entering a confined space, write an entry plan and use a permit. Test air, control energy, ventilate, and station an attendant. Have rescue ready and practiced.",
+    "minimum": [
+      "Identify the space; confirm it is a confined space per definition.",
+      "Entry plan & permit with hazards, isolation/lockout, ventilation, testing frequencies, PPE, communication, rescue.",
+      "Atmospheric testing before and during entry; calibrate/bump test monitors.",
+      "Attendant (hole watch) with no other duties; maintains count and communication.",
+      "Rescue plan, equipment (e.g., tripod/retrieval), and team competence verified."
+    ],
+    "above": [
+      "Pre-job tabletop of worst-case scenarios; record controls.",
+      "Simulated retrieval with stopwatch; store results with the permit.",
+      "Attach SDS for any chemicals introduced into the space."
+    ],
+    "legalRefs": [
+      {
+        "source": "OHS Regs 2020",
+        "section": "Part 12 \u2014 Confined Space",
+        "note": "entry plan, testing, attendant, rescue"
+      },
+      {
+        "source": "SEA",
+        "section": "s. 3-8 to 3-12 (employer/supervisor/worker duties)",
+        "note": "general duties linked to confined space controls"
+      }
+    ],
+    "docs": [
+      {
+        "name": "Confined Space Entry Permit (fillable)",
+        "url": "link://templates/cse_permit.pdf"
+      },
+      {
+        "name": "Air Monitoring Log",
+        "url": "link://forms/cse_air_log.pdf"
+      }
+    ]
+  },
+  {
+    "id": "hazard-assessment",
+    "topic": "Hazard Recognition & Assessment (Field)",
+    "categoryTags": [
+      "hazard",
+      "assessment",
+      "JHA",
+      "construction"
+    ],
+    "synonyms": [
+      "JHA",
+      "JSA",
+      "field level risk assessment",
+      "FLRA",
+      "take 5"
+    ],
+    "jargon": [
+      "walkaround",
+      "pre-job",
+      "dynamic risk",
+      "change of task",
+      "last minute check",
+      "line of fire"
+    ],
+    "plain": "Before starting work (and whenever things change), scan for hazards, decide risk, and pick controls following the hierarchy. Record it so everyone knows the plan.",
+    "minimum": [
+      "List tasks \u2192 hazards \u2192 risk \u2192 controls using the hierarchy (eliminate, substitute, engineer, admin, PPE).",
+      "Consider energy sources, line-of-fire, weather, ground/edges, overhead, traffic, tools, chemicals.",
+      "If severity/probability is high, stop and escalate to supervision; update permits/plans accordingly.",
+      "All crew sign; supervisor reviews; keep records available on site."
+    ],
+    "above": [
+      "Add photos of the work area to the assessment.",
+      "Use a simple color risk matrix and keep a running \u2018changes today\u2019 log."
+    ],
+    "legalRefs": [
+      {
+        "source": "SEA",
+        "section": "s. 3-8 (Employer), s. 3-9 (Supervisor), s. 3-10 (Worker)",
+        "note": "general duties to identify and control hazards"
+      },
+      {
+        "source": "OHS Regs 2020",
+        "section": "Part 3 \u2014 General Duties; Part 7 \u2014 Approved Standards (for reference to CSA)",
+        "note": "duty to assess and control hazards"
+      }
+    ],
+    "docs": [
+      {
+        "name": "Field Level Hazard Assessment",
+        "url": "link://forms/flha.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ladders",
+    "topic": "Portable Ladders (Use, Angle, Inspection)",
+    "categoryTags": [
+      "ladder",
+      "access",
+      "work at heights",
+      "construction"
+    ],
+    "synonyms": [
+      "ladder setup",
+      "ladder ratio",
+      "3-point contact",
+      "extension ladder"
+    ],
+    "jargon": [
+      "four-to-one",
+      "1:4",
+      "ladder feet",
+      "rungs",
+      "stand-off",
+      "tie",
+      "ladder ticket"
+    ],
+    "plain": "Set ladders at four-to-one, secure top and bottom, keep 3-point contact, and inspect before use. Use ladders mainly for access, not as a work platform.",
+    "minimum": [
+      "Angle: 1 horizontal to 4 vertical (about 75.5\u00b0).",
+      "Extend \u2265 1 m (3 rungs) above landing; secure at top.",
+      "No standing on top 2 rungs; keep belt buckle between side rails.",
+      "Inspect rails, feet, rungs, locks; remove if damaged."
+    ],
+    "above": [
+      "Add ladder stand-off to reduce side load; switch to scaffold/platform if work is prolonged."
+    ],
+    "legalRefs": [
+      {
+        "source": "OHS Regs 2020",
+        "section": "Part 16 \u2014 Stairs, Ramps and Ladders (e.g., ss. 16-5 to 16-7)",
+        "note": "portable & fixed ladder requirements"
+      }
+    ],
+    "docs": [
+      {
+        "name": "Ladder Inspection Tag (printable)",
+        "url": "link://tags/ladder_tag.pdf"
+      }
+    ]
+  }
+]

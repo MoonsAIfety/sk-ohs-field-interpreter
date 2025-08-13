@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK OHS — Field Interpreter (Construction)</title>
+<style>
+:root{--bg:#0f172a;--card:#111827;--muted:#94a3b8;--ink:#e5e7eb;--accent:#22d3ee;--chip:#1f2937}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,Segoe UI,Roboto,Helvetica,Arial}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+.title{font-size:28px;font-weight:700;margin:6px 0 2px}
+.sub{color:var(--muted);margin:0 0 18px}
+.row{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:980px){.row{grid-template-columns:320px 1fr;gap:20px}}
+.card{background:var(--card);border:1px solid #1f2937;border-radius:16px;padding:16px}
+.search{display:flex;gap:10px;align-items:center}
+.search input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid #334155;background:#0b1220;color:var(--ink);font-size:16px;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--chip);color:#cbd5e1;border:1px solid #334155;border-radius:999px;padding:6px 10px;cursor:pointer;font-size:13px}
+.chip:hover{border-color:var(--accent);color:#e2f3ff}
+.topic{border-bottom:1px solid #1f2937;padding:14px 0}
+.topic h3{margin:0 0 6px;font-size:18px}
+.tag{display:inline-block;margin-right:6px;margin-top:6px;padding:4px 8px;border-radius:999px;background:#0b1220;border:1px solid #263245;color:#cbd5e1;font-size:12px}
+.meta{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.kbd{background:#0b1220;border:1px solid #374151;border-radius:6px;padding:2px 6px;color:#cbd5e1}
+.small{font-size:12px;color:#93a3b5}
+.footer{margin-top:20px;color:#6b7280;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title">SK OHS — Field Interpreter</div>
+  <div class="sub">“Legislation for the jobsite.” Type normal worksite language (e.g., <span class="kbd">tie-off</span>, <span class="kbd">hole cover</span>, <span class="kbd">spotter</span>) to find the matching Saskatchewan legislation and plain-language steps.</div>
+
+  <div class="row">
+    <aside class="card">
+      <div class="search">
+        <input id="q" placeholder="Search by jargon or topic… (e.g., ‘tie off’, ‘guardrail’, ‘entry permit’)">
+        <button id="clear" class="btn" title="Clear search">Clear</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div style="margin-top:10px" class="small">Tip: use tags like <span class="kbd">#fall</span>, <span class="kbd">#confined</span>, <span class="kbd">#hazard</span>, <span class="kbd">#ladder</span>.</div>
+      <div style="margin-top:14px"><button id="exportJson" class="btn">Export data (.json)</button></div>
+    </aside>
+
+    <main id="results" class="card">
+      <div class="meta">Loading data…</div>
+    </main>
+  </div>
+
+  <div class="footer">Uses SEA and OHS Regulations, 2020. Not legal advice.</div>
+</div>
+
+<script>
+let DATA = [];
+const CHIPS = ["tie off","guardrail","hole cover","rescue plan","entry permit","lockout","air testing","hazard assessment","take 5","ladder ratio","1:4","anchor","lanyard","SRL","attendant","spotter"];
+
+async function loadData(){
+  try{
+    const res = await fetch("data/sk_ohs_data.json",{cache:"no-store"});
+    DATA = await res.json();
+  }catch(e){
+    console.error(e);
+    DATA = [];
+  }
+  setup();
+  doSearch(true);
+}
+
+function score(rec, q){
+  if(!q) return 0;
+  const hay = (rec.topic+" "+(rec.synonyms||[]).join(" ")+" "+(rec.jargon||[]).join(" ")+" "+(rec.plain||"")+" "+(rec.categoryTags||[]).join(" ")).toLowerCase();
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  let s=0;
+  for(const t of terms){
+    if(hay.includes(t)) s += 10;
+    if(t.length>3){
+      const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').slice(0, Math.max(3, Math.floor(t.length*0.6))), 'i');
+      if(re.test(hay)) s += 5;
+    }
+  }
+  if((rec.jargon||[]).some(j=>terms.includes(j.toLowerCase()))) s+=5;
+  if((rec.synonyms||[]).some(j=>terms.includes(j.toLowerCase()))) s+=3;
+  return s;
+}
+
+function render(list){
+  const root = document.getElementById("results");
+  if(list.length===0){
+    root.innerHTML = '<div class="meta">No matches. Try different wording (e.g., “tie off”, “entry permit”, “take 5”).</div>';
+    return;
+  }
+  root.innerHTML = list.map(r => `
+    <div class="topic">
+      <h3 id="${r.id}">${r.topic}</h3>
+      <div class="meta">
+        ${(r.categoryTags||[]).map(t=>`<span class="tag">#${t}</span>`).join('')}
+        ${(r.synonyms||[]).slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}
+      </div>
+      <p>${r.plain||""}</p>
+      ${Array.isArray(r.minimum)&&r.minimum.length?`<details><summary><strong>Minimum to be compliant</strong></summary><ul>${r.minimum.map(i=>`<li>${i}</li>`).join('')}</ul></details>`:""}
+      ${Array.isArray(r.above)&&r.above.length?`<details><summary><strong>Above & beyond (good practice)</strong></summary><ul>${r.above.map(i=>`<li>${i}</li>`).join('')}</ul></details>`:""}
+      ${Array.isArray(r.legalRefs)&&r.legalRefs.length?`<details open><summary><strong>Legislation (SK)</strong></summary><div>${r.legalRefs.map(l=>`<div class="legline">• ${l.source}: ${l.section} — <span class="small">${l.note||""}</span></div>`).join('')}</div></details>`:""}
+      ${Array.isArray(r.docs)&&r.docs.length?`<details><summary><strong>Templates & forms</strong></summary><ul>${r.docs.map(d=>`<li><a href="${d.url}">${d.name}</a></li>`).join('')}</ul></details>`:""}
+    </div>
+  `).join('');
+}
+
+function doSearch(initial=false){
+  const q = document.getElementById("q").value.trim();
+  const list = DATA.map(r=>({rec:r, s:score(r,q)})).sort((a,b)=>b.s-a.s || a.rec.topic.localeCompare(b.rec.topic));
+  const best = q? list.filter(x=>x.s>0).map(x=>x.rec) : DATA;
+  render(best);
+  if(initial && location.hash){
+    const id = location.hash.replace("#","");
+    const el = document.getElementById(id);
+    if(el){ el.scrollIntoView({behavior:"smooth",block:"start"}); el.style.outline="2px solid #22d3ee"; setTimeout(()=>el.style.outline="none",1500); }
+  }
+}
+
+function setup(){
+  // chips
+  const chipsDiv = document.getElementById("chips");
+  chipsDiv.innerHTML = "";
+  CHIPS.forEach(c=>{
+    const btn = document.createElement("div");
+    btn.className="chip";
+    btn.textContent=c;
+    btn.onclick=()=>{ document.getElementById("q").value=c; doSearch(); };
+    chipsDiv.appendChild(btn);
+  });
+  document.getElementById("q").addEventListener("input", ()=>doSearch());
+  document.getElementById("clear").addEventListener("click", ()=>{document.getElementById("q").value=""; doSearch();});
+  document.getElementById("exportJson").addEventListener("click", ()=>{
+    const blob = new Blob([JSON.stringify(DATA,null,2)], {type:"application/json"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download="sk_ohs_data_export.json"; a.click();
+  });
+}
+
+loadData();
+</script>
+</body>
+</html>
